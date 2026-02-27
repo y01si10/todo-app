@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TODO App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1 class="app-title">TODO</h1>
+      <button class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え">🌙</button>
+    </header>
+
+    <main class="app-main">
+      <!-- 入力フォーム -->
+      <section class="input-section">
+        <div class="input-row">
+          <input
+            type="text"
+            id="todoInput"
+            class="todo-input"
+            placeholder="新しいタスクを入力..."
+            maxlength="200"
+            autocomplete="off"
+          >
+          <button class="add-btn" id="addBtn">追加</button>
+        </div>
+        <div class="input-row input-row--meta">
+          <label class="meta-label">
+            優先度
+            <select class="priority-select" id="prioritySelect">
+              <option value="high">高</option>
+              <option value="medium" selected>中</option>
+              <option value="low">低</option>
+            </select>
+          </label>
+          <label class="meta-label">
+            タグ
+            <input
+              type="text"
+              id="tagInput"
+              class="tag-input"
+              placeholder="タグ（カンマ区切り）"
+              maxlength="100"
+            >
+          </label>
+        </div>
+      </section>
+
+      <!-- フィルタータブ -->
+      <nav class="filter-nav" role="tablist">
+        <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
+          すべて <span class="count-badge" id="countAll">0</span>
+        </button>
+        <button class="filter-btn" data-filter="active" role="tab" aria-selected="false">
+          未完了 <span class="count-badge" id="countActive">0</span>
+        </button>
+        <button class="filter-btn" data-filter="completed" role="tab" aria-selected="false">
+          完了済み <span class="count-badge" id="countCompleted">0</span>
+        </button>
+      </nav>
+
+      <!-- タグフィルター -->
+      <div class="tag-filter-area" id="tagFilterArea" hidden>
+        <span class="tag-filter-label">タグで絞り込み：</span>
+        <div class="tag-filter-list" id="tagFilterList"></div>
+        <button class="tag-clear-btn" id="tagClearBtn">クリア</button>
+      </div>
+
+      <!-- Todoリスト -->
+      <ul class="todo-list" id="todoList" role="list">
+        <!-- JSで動的生成 -->
+      </ul>
+
+      <!-- 空状態 -->
+      <div class="empty-state" id="emptyState" hidden>
+        <p class="empty-state__text">タスクがありません</p>
+      </div>
+    </main>
+
+    <!-- フッター -->
+    <footer class="app-footer">
+      <span class="footer-count" id="footerCount">残り 0 件</span>
+      <button class="clear-btn" id="clearCompletedBtn">完了済みを削除</button>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
